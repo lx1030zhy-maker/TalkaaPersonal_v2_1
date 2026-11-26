@@ -576,12 +576,12 @@ actor LocalCoachingEngine {
             ]
         }
 
-        let masterEn = sharedBodySentences.map(\.en).joined(separator: " ")
-        let masterZh = "【核心个人背景：\(userStoryZh.prefix(40))】" + sharedBodySentences.map(\.zh).joined()
+        let masterEn = sharedBodySentence.map { $0.en }.joined(separator: " ")
+        let masterZh = "【核心个人背景：\(userStoryZh.prefix(40))】" + sharedBodySentences.map { $0.zh }.joined()
 
         let adaptedList = topics.map { topic -> Part2ClusteringResponseDTO.AdaptedTopicDTO in
             let hook = Part2ClusteringResponseDTO.AdaptedSentenceDTO(
-                en: "I'd love to tell you about something that fits "\(topic.title)" perfectly.",
+                en: "I'd love to tell you about something that fits '\(topic.title)' perfectly.",
                 zh: "我想向你分享一个完美契合「\(topic.title)」的真实经历。",
                 isAdapted: true
             )
