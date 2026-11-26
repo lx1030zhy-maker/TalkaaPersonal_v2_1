@@ -83,7 +83,7 @@ struct RadarChartView: View {
 
     private func point(center: CGPoint, radius: CGFloat, index: Int) -> CGPoint {
         let a = angle(for: index)
-        return CGPoint(x: center.x + cos(a) * radius, y: center.y + sin(a) * radius)
+        return CGPoint(x: center.x + CoreGraphics.cos(CGFloat(a)) * radius, y: center.y + CoreGraphics.sin(CGFloat(a)) * radius)
     }
 
     private func polygonPath(center: CGPoint, radius: CGFloat, ratios: [Double]) -> Path {
