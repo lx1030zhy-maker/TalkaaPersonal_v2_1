@@ -1,0 +1,71 @@
+name: TalkaaPersonal
+options:
+  bundleIdPrefix: com.personal.talkaa
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  minimumXcodeGenVersion: "2.38.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+
+targets:
+  TalkaaPersonal:
+    type: application
+    platform: iOS
+    sources:
+      - path: TalkaaPersonal
+      - path: TalkaaLiveActivityWidget/TalkaaLiveActivityAttributes.swift
+    info:
+      path: TalkaaPersonal/Resources/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleDisplayName: Talkaa 个人版
+        CFBundleShortVersionString: "2.1.0"
+        CFBundleVersion: "3"
+        LSRequiresIPhoneOS: true
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        NSMicrophoneUsageDescription: 用于录制您的雅思口语英文作答音频，支持离线本地评分或直连 Gemini 进行四维发音诊断。
+        NSSpeechRecognitionUsageDescription: 用于在本地离线模式下转写您的英文口语作答并标注逐词时间戳，以及在定制答案时将中文语音转为文字。
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.talkaa.app
+        INFOPLIST_FILE: TalkaaPersonal/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "2.1.0"
+        CURRENT_PROJECT_VERSION: "3"
+        SUPPORTS_LIVE_ACTIVITIES: "YES"
+        SWIFT_STRICT_CONCURRENCY: minimal
+    dependencies:
+      - target: TalkaaLiveActivityWidget
+
+  TalkaaLiveActivityWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TalkaaLiveActivityWidget
+    info:
+      path: TalkaaLiveActivityWidget/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleDisplayName: Talkaa 模考倒计时
+        CFBundleShortVersionString: "2.1.0"
+        CFBundleVersion: "3"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.talkaa.app.LiveActivityWidget
+        INFOPLIST_FILE: TalkaaLiveActivityWidget/Info.plist
+        MARKETING_VERSION: "2.1.0"
+        CURRENT_PROJECT_VERSION: "3"
+        SWIFT_STRICT_CONCURRENCY: minimal
