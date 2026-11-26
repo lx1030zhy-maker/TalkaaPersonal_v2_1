@@ -576,7 +576,7 @@ actor LocalCoachingEngine {
             ]
         }
 
-        let masterEn = sharedBodySentence.map { $0.en }.joined(separator: " ")
+        let masterEn = sharedBodySentences.map { $0.en }.joined(separator: " ")
         let masterZh = "【核心个人背景：\(userStoryZh.prefix(40))】" + sharedBodySentences.map { $0.zh }.joined()
 
         let adaptedList = topics.map { topic -> Part2ClusteringResponseDTO.AdaptedTopicDTO in
